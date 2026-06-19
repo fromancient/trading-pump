@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pump Scalp Bot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Pump Scalp Bot</h1>
+    <p class="subtitle">1-second conditional scalp — filter first, enter fast, exit faster</p>
+    <div class="status-bar" id="status-bar">
+      <span class="pill" id="bot-status">stopped</span>
+      <span class="pill" id="ws-status">ws: offline</span>
+      <span class="pill" id="mode-pill">observe</span>
+      <span class="pill" id="wallet-pill">wallet: —</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Control panel -->
+    <section class="card">
+      <h2>Bot Control</h2>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-start-observe">Start Observe</button>
+        <button class="btn" id="btn-start-paper">Start Paper</button>
+        <button class="btn warn" id="btn-start-live">Start Live</button>
+        <button class="btn danger" id="btn-stop">Stop</button>
+        <button class="btn" id="btn-reset-risk">Reset Risk Halt</button>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- Credentials -->
+    <section class="card">
+      <h2>Credentials</h2>
+      <p class="hint">Burner wallet only. Keys stored in local .env file.</p>
+      <form id="cred-form" class="form-grid">
+        <label>PumpPortal API Key<input type="password" id="cred-pp-key" autocomplete="off" /></label>
+        <label>Wallet Public Key<input type="text" id="cred-pubkey" placeholder="Your burner public key" /></label>
+        <label>Wallet Private Key (base58)<input type="password" id="cred-privkey" autocomplete="off" /></label>
+        <label>Helius RPC URL<input type="text" id="cred-rpc" placeholder="https://mainnet.helius-rpc.com/?api-key=..." /></label>
+        <label>Default Mode
+          <select id="cred-mode">
+            <option value="observe">observe</option>
+            <option value="paper">paper</option>
+            <option value="live">live</option>
+          </select>
+        </label>
+        <button type="submit" class="btn primary">Save Credentials</button>
+      </form>
+    </section>
+
+    <!-- Strategy config -->
+    <section class="card wide">
+      <h2>Strategy Parameters</h2>
+      <form id="config-form" class="form-grid cols-3"></form>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-save-config">Save Config</button>
+        <button class="btn" id="btn-reset-config">Reset Defaults</button>
+        <label class="toggle">
+          <input type="checkbox" id="auto-strategy" />
+          Auto-strategy tuning
+        </label>
+      </div>
+    </section>
+
+    <!-- Trades -->
+    <section class="card wide">
+      <h2>Recent Trades</h2>
+      <div class="table-wrap">
+        <table id="trades-table">
+          <thead>
+            <tr>
+              <th>Time</th><th>Symbol</th><th>Mode</th><th>Score</th>
+              <th>Entry</th><th>Exit</th><th>PnL</th><th>Mint</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Logs -->
+    <section class="card wide">
+      <h2>Live Logs</h2>
+      <pre id="log-panel"></pre>
+    </section>
+
+    <!-- Blacklist -->
+    <section class="card">
+      <h2>Creator Blacklist</h2>
+      <form id="bl-form" class="btn-row">
+        <input type="text" id="bl-wallet" placeholder="Creator wallet address" />
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <ul id="bl-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

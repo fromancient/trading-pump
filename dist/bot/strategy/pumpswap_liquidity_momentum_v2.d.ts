@@ -1,0 +1,41 @@
+import type { EnrichedPair } from "../data/dexscreener_api.js";
+import type { JupiterQuoteResult } from "../data/jupiter_quote.js";
+import { estimateRoundTripCost } from "./route_fees.js";
+import type { MatureDecision } from "./reward_momentum_shared.js";
+export interface LiquidAnalysis {
+    mint: string;
+    symbol: string;
+    pairAddress: string;
+    liquidityUsd: number;
+    volume5mUsd: number;
+    volume30mUsd: number;
+    marketCapUsd: number;
+    ageMinutes: number;
+    buyers5m: number;
+    sellers5m: number;
+    trades5m: number;
+    uniqueTraders5m: number;
+    pullbackPct: number;
+    trend15mUp: boolean;
+    volume5mRising: boolean;
+    vwapReclaim: boolean;
+    quotePriceImpactPct: number | null;
+    quoteOk: boolean;
+    roundTripCostPct: number;
+    expectedMovePct: number;
+    cashbackBonusPct: number;
+    edgeAfterFees: number | null;
+    rejectReason?: string;
+}
+export declare function isLiquidMomentumStrategy(cfg?: import("../config.js").StrategyConfig): boolean;
+export declare function passesUniverseFilter(pair: EnrichedPair, cfg?: import("../config.js").StrategyConfig): string | null;
+export declare function evaluateLiquidCandidate(pair: EnrichedPair): MatureDecision | null;
+export declare function analyzeLiquidCandidate(pair: EnrichedPair, buyQuote: JupiterQuoteResult | null, cashbackEnabled?: boolean, cashbackVerified?: boolean): LiquidAnalysis;
+export declare function logLiquidAnalysis(a: LiquidAnalysis): void;
+export declare function logJupiterQuote(mint: string, symbol: string, buyQuote: JupiterQuoteResult, costs: ReturnType<typeof estimateRoundTripCost>): void;
+export declare function evaluateLiquidEntry(analysis: LiquidAnalysis, buyQuote: JupiterQuoteResult | null): {
+    shouldEnter: boolean;
+    reason: string;
+    score: number;
+    rejectReason?: string;
+};

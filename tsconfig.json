@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": true
+  },
+  "include": ["bot/**/*.ts", "dashboard/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "bot/strategy/auto_strategy.ts",
+    "bot/strategy/entry_rules.ts",
+    "bot/strategy/exit_rules.ts",
+    "bot/strategy/gap_entry_rules.ts",
+    "bot/strategy/gap_exit_rules.ts",
+    "bot/strategy/launch_scorer.ts",
+    "bot/strategy/instant_snipe.ts",
+    "bot/strategy/entry_helpers.ts"
+  ]
+}

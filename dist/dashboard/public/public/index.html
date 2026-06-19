@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pump Momentum Bot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Migration Momentum Bot</h1>
+      <p class="subtitle" id="strategy-subtitle">Migration + wallet cohort · Jupiter quotes · paper-first</p>
+    </div>
+    <div class="status-bar">
+      <span class="pill" id="bot-status">stopped</span>
+      <span class="pill" id="ws-status">offline</span>
+      <span class="pill" id="cashback-pill">cashback ?</span>
+      <span class="pill" id="wallet-pill">—</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card hero">
+      <div class="hero-row">
+        <div class="metrics" id="hero-metrics"></div>
+        <div class="controls">
+          <button class="btn" id="btn-observe">Observe</button>
+          <button class="btn" id="btn-paper">Paper</button>
+          <button class="btn warn" id="btn-live">Live</button>
+          <button class="btn danger" id="btn-stop">Stop</button>
+          <button class="btn danger outline" id="btn-sell-all" title="Sell stuck pump tokens">Sell stuck</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Strategy</h2>
+      <div class="strategy-buttons" id="strategy-buttons"></div>
+      <p class="hint" id="strategy-hint"></p>
+      <form id="cfg-form" class="form-grid cols-3"></form>
+      <button type="button" class="btn primary" id="btn-save">Save settings</button>
+    </section>
+
+    <section class="card wide logs-card">
+      <div class="logs-header">
+        <h2>Pipeline logs</h2>
+        <div class="log-filters" id="log-filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="candidate">Candidates</button>
+          <button class="chip" data-filter="analysis">Analysis</button>
+          <button class="chip" data-filter="edge">Edge</button>
+          <button class="chip" data-filter="reject">Rejects</button>
+          <button class="chip" data-filter="trade">Trades</button>
+        </div>
+      </div>
+      <div id="logs" class="log-panel"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Trades</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Symbol</th><th>Entry</th><th>Exit</th><th>PnL SOL</th><th>PnL %</th><th>Result</th></tr></thead>
+          <tbody id="trades"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="card">
+      <summary>Wallet keys (.env)</summary>
+      <form id="cred-form" class="form-grid cols-3">
+        <label>PumpPortal API Key<input type="password" id="cred-pp" /></label>
+        <label>Public Key<input id="cred-pub" /></label>
+        <label>Private Key<input type="password" id="cred-priv" /></label>
+        <label>Helius RPC<input id="cred-rpc" /></label>
+        <button type="submit" class="btn">Save Keys</button>
+      </form>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
